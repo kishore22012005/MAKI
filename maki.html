@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAKI Institution | Kids Learning Centre</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- EmailJS Backend -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    (function(){
+      emailjs.init("REPLACE_WITH_PUBLIC_KEY");
+    })();
+  </script>
+
+  <style>
+    body{margin:0;font-family:'Poppins',sans-serif;background:#fefefe;}
+    header{background:linear-gradient(120deg,#ff7043,#ffd54f,#4fc3f7);color:#fff;text-align:center;padding:60px 20px;}
+    header h1{font-size:48px;margin:0;}
+    header p{font-size:20px;}
+    .btn{background:#e91e63;color:#fff;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:600;display:inline-block;margin-top:20px;}
+    section{padding:60px 20px;max-width:1200px;margin:auto;}
+    .title{text-align:center;font-size:36px;color:#e91e63;margin-bottom:40px;}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px;}
+    .card{background:#fff;border-radius:25px;padding:25px;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,0.1);}
+    .card img{width:100%;height:180px;object-fit:cover;border-radius:20px;}
+    .card h3{color:#ff5722;}
+    .offer{background:linear-gradient(120deg,#ab47bc,#42a5f5,#26c6da);color:#fff;text-align:center;padding:70px 20px;border-radius:30px;}
+    form{max-width:520px;margin:auto;background:#fff;padding:35px;border-radius:25px;box-shadow:0 10px 30px rgba(0,0,0,0.15);}
+    input,select{width:100%;padding:14px;margin-bottom:15px;border-radius:12px;border:1px solid #ccc;font-size:16px;}
+    button{width:100%;padding:14px;background:#e91e63;color:#fff;border:none;border-radius:30px;font-size:18px;cursor:pointer;}
+    .contact{background:#212121;color:#fff;text-align:center;padding:50px 20px;}
+    footer{background:#000;color:#aaa;text-align:center;padding:15px;}
+    .whatsapp{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;padding:15px 18px;border-radius:50%;font-size:22px;text-decoration:none;}
+  </style>
+</head>
+<body>
+
+<a class="whatsapp" href="https://wa.me/919514455553" target="_blank">💬</a>
+
+<header>
+  <h1>MAKI INSTITUTION</h1>
+  <p>Fun & Colorful Learning for Kids</p>
+  <p><strong>Drawing | Abacus | Phonics | Handwriting | Hindi | Tuition</strong></p>
+  <a href="#enquiry" class="btn">Book Free Demo</a>
+</header>
+
+<section>
+  <h2 class="title">Our Courses</h2>
+  <div class="cards">
+    <div class="card"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"><h3>Drawing</h3></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1584697964190-8d7b1b0a9f93"><h3>Abacus</h3></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1588072432904-843af37f03b3"><h3>Phonics</h3></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1606326608606-aa0b62935f2b"><h3>Handwriting</h3></div>
+    <div class="card"><img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c"><h3>Hindi</h3></div>
+  </div>
+</section>
+
+<section class="offer">
+  <h2>🎉 25% OFF + FREE DEMO CLASS 🎉</h2>
+</section>
+
+<section id="enquiry">
+  <h2 class="title">Enquiry Form</h2>
+  <form action="https://formsubmit.co/kishoremanthiram@gmail.com" method="POST" class="bg-white p-6 rounded-2xl shadow-xl">
+  <input type="hidden" name="_subject" value="New Admission Enquiry - MAKI Institution">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_template" value="table">
+
+  <div class="mb-4">
+    <input type="text" name="Parent Name" placeholder="Parent Name" required class="w-full p-3 rounded-xl border">
+  </div>
+  <div class="mb-4">
+    <input type="tel" name="Phone" placeholder="Mobile Number" required class="w-full p-3 rounded-xl border">
+  </div>
+  <div class="mb-4">
+    <input type="email" name="Email" placeholder="Email Address" required class="w-full p-3 rounded-xl border">
+  </div>
+  <div class="mb-4">
+    <select name="Course" required class="w-full p-3 rounded-xl border">
+      <option value="">Select Course</option>
+      <option>Abacus</option>
+      <option>Drawing</option>
+      <option>Phonics</option>
+      <option>Handwriting</option>
+      <option>Hindi</option>
+      <option>Tuition (All Classes)</option>
+    </select>
+  </div>
+  <button type="submit" class="w-full bg-gradient-to-r from-pink-500 to-orange-500 text-white p-3 rounded-xl text-lg font-bold hover:scale-105 transition">Submit Enquiry</button>
+</form>
+</section>
+
+<script>
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    emailjs.send('REPLACE_SERVICE_ID','REPLACE_TEMPLATE_ID',{
+      parent_name: parent_name.value,
+      phone: phone.value,
+      email: email.value,
+      course: course.value
+    }).then(function() {
+      alert('Enquiry sent successfully!');
+      document.getElementById('contactForm').reset();
+    }, function(error) {
+      alert('Error! Please try again');
+    });
+  });
+</script>
+
+<section class="contact">
+  <h2>Contact Us</h2>
+  <p>📍 Pushpa Nagar (Near Euro Kids), Medavakkam</p>
+  <p>📞 9514455553</p>
+  <p>📧 kishoremanthiram@gmail.com</p>
+</section>
+
+<footer>
+  <p>© 2025 MAKI Institution</p>
+</footer>
+
+</body>
+</html>
